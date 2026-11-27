@@ -2,7 +2,7 @@
 
 **Rules-first EOB / denial router** — upload a denial, decode CARC codes, get the correct next action (resubmit, dispute, appeal, or pay), plus a plain-English plan and letter when applicable.
 
-> Live demo: _add URL after deploy_ · Loom: _add 2–3 min walkthrough after recording_
+> **Live demo:** [clearbill-production-311554ff.up.railway.app](https://clearbill-production-311554ff.up.railway.app) · Loom: _add 2–3 min walkthrough after recording_
 
 Sister research: [`../docs/Denial-EOB-Explainer-Deep-Research-Study.md`](../docs/Denial-EOB-Explainer-Deep-Research-Study.md) · Build plan: [`../docs/ClearBill-Build-Plan.md`](../docs/ClearBill-Build-Plan.md) · Deploy: [`DEPLOY.md`](./DEPLOY.md)
 
