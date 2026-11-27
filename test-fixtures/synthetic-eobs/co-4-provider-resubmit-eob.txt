@@ -1,0 +1,45 @@
+Demo Health Plan
+EXPLANATION OF BENEFITS - This is not a bill
+SYNTHETIC TEST DOCUMENT - No real patient, provider, payer, or claim data.
+
+Member: Jordan Sample
+Member ID: DHP00012345
+Patient: Alex Sample
+Provider: Clear Valley Medical Group
+Claim Number: DEMO-CO4-0001
+Processed Date: 05/12/2026
+Service Date: 04/18/2026
+Plan: Demo Choice PPO
+
+Claim Summary
+Amount billed: $430.00
+Plan discounts: $226.00
+Plan paid: $180.00
+You may owe: $24.00
+
+Service Line Details
+Line 1
+Service: Office visit
+Code: 99213
+Billed: $250.00
+Allowed: $120.00
+Plan paid: $96.00
+You owe: $24.00
+Adjustment / remark: PR-2 Coinsurance amount
+
+Line 2
+Service: Comprehensive metabolic panel
+Code: 80053
+Billed: $180.00
+Allowed: $0.00
+Plan paid: $0.00
+You owe: $0.00
+Adjustment / remark: CO-4 / N522 Procedure code is inconsistent with the modifier used or required information is missing.
+
+What this means
+Line 2 was not paid because the procedure code and submitted claim information appear inconsistent. This type of denial is usually corrected by the provider billing office. Ask your provider to review denial code CO-4 and remark code N522, then submit a corrected claim to Demo Health Plan.
+
+Important notes
+- This EOB is not a bill. Your provider may send a separate bill.
+- Do not use this synthetic document for real insurance, medical, or legal decisions.
+- If you believe a claim was processed incorrectly, contact your provider or health plan.

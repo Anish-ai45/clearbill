@@ -1,0 +1,289 @@
+[
+  {
+    "code": "CO-4",
+    "plainEnglish": "The procedure code or modifier on the claim doesn't match what your insurer expects.",
+    "fixType": "resubmit",
+    "actor": "provider",
+    "deadlineType": "none",
+    "priorityRank": 2,
+    "appealLikely": false,
+    "userAction": "Contact your provider's billing office and ask them to resubmit a corrected claim. Do not file a member appeal for this code.",
+    "letterTemplate": "provider_resubmit",
+    "nextSteps": [
+      {
+        "title": "Call your provider's billing office",
+        "detail": "Ask for the team that handles insurance claim corrections, not patient payments."
+      },
+      {
+        "title": "Reference {code} on CPT {cpt}",
+        "detail": "Claim {claim} · the procedure code or modifier needs correcting."
+      },
+      {
+        "title": "Ask for a corrected claim",
+        "detail": "Confirm the date it was resubmitted to your insurer."
+      }
+    ]
+  },
+  {
+    "code": "CO-16",
+    "plainEnglish": "The claim is missing information the insurer needs to process it.",
+    "fixType": "resubmit",
+    "actor": "provider",
+    "deadlineType": "none",
+    "priorityRank": 2,
+    "appealLikely": false,
+    "userAction": "Ask your provider to send the missing documentation or resubmit with complete information.",
+    "letterTemplate": "provider_resubmit",
+    "nextSteps": [
+      {
+        "title": "Call your provider's billing office",
+        "detail": "Ask for the team that handles insurance claim corrections, not patient payments."
+      },
+      {
+        "title": "Ask what information is missing",
+        "detail": "Claim {claim} · check the remark code on your EOB for clues."
+      },
+      {
+        "title": "Ask them to resubmit with it",
+        "detail": "If the missing item is from you (e.g. ID or referral), send it to them."
+      }
+    ]
+  },
+  {
+    "code": "CO-22",
+    "plainEnglish": "This may be a coordination-of-benefits issue — another insurer may need to pay first.",
+    "fixType": "resubmit",
+    "actor": "member",
+    "deadlineType": "none",
+    "priorityRank": 2,
+    "appealLikely": false,
+    "userAction": "Verify which insurance is primary, update COB with your plan, and ask the provider to rebill in the correct order.",
+    "letterTemplate": "provider_resubmit",
+    "nextSteps": [
+      {
+        "title": "Confirm which insurance is primary",
+        "detail": "Call your plan and update your coordination-of-benefits information."
+      },
+      {
+        "title": "Tell your provider the correct order",
+        "detail": "Claim {claim} · give them both insurance cards."
+      },
+      {
+        "title": "Ask the provider to rebill",
+        "detail": "Primary insurer first, then secondary."
+      }
+    ]
+  },
+  {
+    "code": "CO-29",
+    "plainEnglish": "The claim was denied for timely filing — the provider may have missed the insurer's deadline.",
+    "fixType": "proof",
+    "actor": "provider",
+    "deadlineType": "none",
+    "priorityRank": 3,
+    "appealLikely": false,
+    "userAction": "Ask your provider for proof the claim was submitted on time. This is often a provider billing issue, not a member appeal.",
+    "letterTemplate": "request_denial_reason"
+  },
+  {
+    "code": "CO-50",
+    "plainEnglish": "The insurer says the service wasn't medically necessary or wasn't covered for this diagnosis.",
+    "fixType": "appeal",
+    "actor": "member",
+    "deadlineType": "internal_appeal",
+    "priorityRank": 6,
+    "appealLikely": true,
+    "userAction": "File an internal appeal with clinical documentation from your doctor. Gather records that support medical necessity.",
+    "letterTemplate": "clinical_appeal"
+  },
+  {
+    "code": "CO-97",
+    "plainEnglish": "The payment was adjusted because a benefit maximum has been reached or the service isn't covered under your plan.",
+    "fixType": "pay",
+    "actor": "member",
+    "deadlineType": "none",
+    "priorityRank": 3,
+    "appealLikely": false,
+    "userAction": "Review your plan documents. This is often a plan limitation rather than a billing error — appeal may not succeed.",
+    "letterTemplate": null
+  },
+  {
+    "code": "CO-151",
+    "plainEnglish": "Payment was denied because prior authorization or referral was required but missing.",
+    "fixType": "appeal",
+    "actor": "member",
+    "deadlineType": "internal_appeal",
+    "priorityRank": 4,
+    "appealLikely": true,
+    "userAction": "Request retro-authorization from your insurer or appeal with proof the service was emergent or authorization was obtained.",
+    "letterTemplate": "clinical_appeal"
+  },
+  {
+    "code": "PR-1",
+    "plainEnglish": "This amount is being applied to your annual deductible.",
+    "fixType": "verify",
+    "actor": "member",
+    "deadlineType": "none",
+    "priorityRank": 1,
+    "appealLikely": false,
+    "userAction": "Confirm the deductible is correct for your plan year. If this was preventive care, it may need to be $0 under ACA rules (V2 check).",
+    "letterTemplate": null
+  },
+  {
+    "code": "PR-2",
+    "plainEnglish": "This is your copay amount for the service.",
+    "fixType": "verify",
+    "actor": "member",
+    "deadlineType": "none",
+    "priorityRank": 5,
+    "appealLikely": false,
+    "userAction": "Compare the copay to your plan summary. If it matches your benefits, you likely owe this amount.",
+    "letterTemplate": null
+  },
+  {
+    "code": "PR-3",
+    "plainEnglish": "This is coinsurance — your share after the insurer's allowed amount.",
+    "fixType": "verify",
+    "actor": "member",
+    "deadlineType": "none",
+    "priorityRank": 5,
+    "appealLikely": false,
+    "userAction": "Verify the percentage matches your plan. Dispute only if the underlying allowed amount looks wrong.",
+    "letterTemplate": null
+  },
+  {
+    "code": "OA-23",
+    "plainEnglish": "This adjustment may relate to surprise billing or out-of-network payment rules.",
+    "fixType": "nsa_dispute",
+    "actor": "member",
+    "deadlineType": "nsa_dispute",
+    "priorityRank": 5,
+    "appealLikely": true,
+    "userAction": "Review No Surprises Act protections for emergency or in-network facility out-of-network providers.",
+    "letterTemplate": "nsa_dispute"
+  },
+  {
+    "code": "CO-45",
+    "plainEnglish": "Charges exceed the insurer's fee schedule or maximum allowable amount.",
+    "fixType": "verify",
+    "actor": "member",
+    "deadlineType": "none",
+    "priorityRank": 5,
+    "appealLikely": false,
+    "userAction": "This is often a contracted discount, not a denial. Compare patient responsibility to your plan — dispute only if the allowed amount looks wrong.",
+    "letterTemplate": null
+  },
+  {
+    "code": "CO-18",
+    "plainEnglish": "Duplicate claim — the insurer believes this service was already billed.",
+    "fixType": "dispute",
+    "actor": "provider",
+    "deadlineType": "none",
+    "priorityRank": 3,
+    "appealLikely": false,
+    "userAction": "Ask your provider's billing office to confirm this wasn't billed twice. Request corrected claim if duplicate billing occurred.",
+    "letterTemplate": "provider_resubmit"
+  },
+  {
+    "code": "CO-19",
+    "plainEnglish": "This is a work-related injury — workers' compensation may be responsible.",
+    "fixType": "verify",
+    "actor": "member",
+    "deadlineType": "none",
+    "priorityRank": 4,
+    "appealLikely": false,
+    "userAction": "Confirm whether workers' comp or your health plan should pay. Contact the appropriate payer before paying out of pocket.",
+    "letterTemplate": null
+  },
+  {
+    "code": "CO-109",
+    "plainEnglish": "The insurer says the claim was not covered because it was not deemed medically necessary.",
+    "fixType": "appeal",
+    "actor": "member",
+    "deadlineType": "internal_appeal",
+    "priorityRank": 6,
+    "appealLikely": true,
+    "userAction": "File an internal appeal with clinical documentation supporting medical necessity.",
+    "letterTemplate": "clinical_appeal"
+  },
+  {
+    "code": "CO-197",
+    "plainEnglish": "Prior authorization or precertification was required but not obtained.",
+    "fixType": "appeal",
+    "actor": "member",
+    "deadlineType": "internal_appeal",
+    "priorityRank": 4,
+    "appealLikely": true,
+    "userAction": "Request retro-authorization or appeal with proof the service was emergent or authorization was obtained.",
+    "letterTemplate": "clinical_appeal"
+  },
+  {
+    "code": "CO-11",
+    "plainEnglish": "The diagnosis is inconsistent with the procedure billed.",
+    "fixType": "resubmit",
+    "actor": "provider",
+    "deadlineType": "none",
+    "priorityRank": 2,
+    "appealLikely": false,
+    "userAction": "Ask your provider to review diagnosis and procedure coding, then resubmit a corrected claim.",
+    "letterTemplate": "provider_resubmit",
+    "nextSteps": [
+      {
+        "title": "Call your provider's billing office",
+        "detail": "Ask for the team that handles insurance claim corrections, not patient payments."
+      },
+      {
+        "title": "Reference {code} on CPT {cpt}",
+        "detail": "Claim {claim} · the diagnosis code doesn't support the procedure."
+      },
+      {
+        "title": "Ask for a corrected claim",
+        "detail": "Your doctor may need to update the diagnosis before rebilling."
+      }
+    ]
+  },
+  {
+    "code": "PR-96",
+    "plainEnglish": "This charge must be paid by another payer before this plan pays.",
+    "fixType": "verify",
+    "actor": "member",
+    "deadlineType": "none",
+    "priorityRank": 3,
+    "appealLikely": false,
+    "userAction": "Verify coordination of benefits. Update primary/secondary insurance with your plan and ask provider to rebill in correct order.",
+    "letterTemplate": null
+  },
+  {
+    "code": "CO-253",
+    "plainEnglish": "Sequestration reduction — a federal payment adjustment applied to Medicare claims.",
+    "fixType": "verify",
+    "actor": "member",
+    "deadlineType": "none",
+    "priorityRank": 6,
+    "appealLikely": false,
+    "userAction": "This is typically a standard Medicare adjustment, not a billing error. Verify amounts against Medicare EOB guidance.",
+    "letterTemplate": null
+  },
+  {
+    "code": "CO-131",
+    "plainEnglish": "Claim specific negotiated discount — contractual write-off between provider and plan.",
+    "fixType": "verify",
+    "actor": "member",
+    "deadlineType": "none",
+    "priorityRank": 5,
+    "appealLikely": false,
+    "userAction": "Often a normal network discount. Focus on patient responsibility, not the contractual adjustment.",
+    "letterTemplate": null
+  },
+  {
+    "code": "CO-167",
+    "plainEnglish": "This diagnosis is not covered under the patient's current benefit plan.",
+    "fixType": "appeal",
+    "actor": "member",
+    "deadlineType": "internal_appeal",
+    "priorityRank": 6,
+    "appealLikely": true,
+    "userAction": "Review plan exclusions and appeal if the service should be covered for your diagnosis.",
+    "letterTemplate": "clinical_appeal"
+  }
+]

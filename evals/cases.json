@@ -1,0 +1,360 @@
+[
+  {
+    "id": "co4-resubmit",
+    "name": "CO-4 coding error → provider resubmit",
+    "document": {
+      "docType": "eob",
+      "payer": "Demo Health Plan",
+      "claimNumber": "EVAL-CO4-001",
+      "serviceDateStart": "2026-03-15",
+      "denialDate": "2026-04-01",
+      "lines": [
+        {
+          "lineNumber": 1,
+          "cptHcpcs": "80053",
+          "description": "Lab panel",
+          "billed": 180,
+          "allowed": 0,
+          "paid": 0,
+          "patientResponsibility": 0,
+          "carc": ["CO-4"],
+          "rarc": ["N522"],
+          "prCodes": []
+        }
+      ],
+      "extractionConfidence": 1,
+      "extractionMode": "demo"
+    },
+    "expected": {
+      "fixType": "resubmit",
+      "actor": "provider",
+      "carcMatched": "CO-4"
+    }
+  },
+  {
+    "id": "co16-missing-info",
+    "name": "CO-16 missing info → provider resubmit",
+    "document": {
+      "docType": "eob",
+      "payer": "Acme Insurance",
+      "claimNumber": "EVAL-CO16-001",
+      "serviceDateStart": "2026-02-10",
+      "lines": [
+        {
+          "lineNumber": 1,
+          "cptHcpcs": "99214",
+          "description": "Office visit",
+          "billed": 300,
+          "allowed": 0,
+          "paid": 0,
+          "patientResponsibility": 0,
+          "carc": ["CO-16"],
+          "prCodes": []
+        }
+      ],
+      "extractionConfidence": 0.95,
+      "extractionMode": "demo"
+    },
+    "expected": {
+      "fixType": "resubmit",
+      "actor": "provider",
+      "carcMatched": "CO-16"
+    }
+  },
+  {
+    "id": "co50-appeal",
+    "name": "CO-50 medical necessity → member appeal",
+    "document": {
+      "docType": "eob",
+      "payer": "Sample Health Plan",
+      "claimNumber": "EVAL-CO50-001",
+      "serviceDateStart": "2026-05-01",
+      "denialDate": "2026-05-20",
+      "lines": [
+        {
+          "lineNumber": 1,
+          "cptHcpcs": "72148",
+          "description": "MRI lumbar spine",
+          "billed": 2400,
+          "allowed": 0,
+          "paid": 0,
+          "patientResponsibility": 0,
+          "carc": ["CO-50"],
+          "prCodes": []
+        }
+      ],
+      "extractionConfidence": 0.94,
+      "extractionMode": "demo"
+    },
+    "expected": {
+      "fixType": "appeal",
+      "actor": "member",
+      "carcMatched": "CO-50"
+    }
+  },
+  {
+    "id": "admin-beats-appeal",
+    "name": "CO-50 + CO-16 → prefer admin resubmit over appeal",
+    "document": {
+      "docType": "eob",
+      "payer": "Mixed Plan",
+      "claimNumber": "EVAL-MIX-001",
+      "serviceDateStart": "2026-04-01",
+      "lines": [
+        {
+          "lineNumber": 1,
+          "cptHcpcs": "72148",
+          "description": "MRI",
+          "billed": 2400,
+          "carc": ["CO-50"],
+          "prCodes": []
+        },
+        {
+          "lineNumber": 2,
+          "cptHcpcs": "99213",
+          "description": "Office visit",
+          "billed": 200,
+          "carc": ["CO-16"],
+          "prCodes": []
+        }
+      ],
+      "extractionConfidence": 0.93,
+      "extractionMode": "demo"
+    },
+    "expected": {
+      "fixType": "resubmit",
+      "actor": "provider",
+      "carcMatched": "CO-16"
+    }
+  },
+  {
+    "id": "oa23-nsa",
+    "name": "OA-23 surprise billing → NSA dispute",
+    "document": {
+      "docType": "eob",
+      "payer": "Network Plan",
+      "claimNumber": "EVAL-NSA-001",
+      "serviceDateStart": "2026-01-12",
+      "denialDate": "2026-01-28",
+      "lines": [
+        {
+          "lineNumber": 1,
+          "cptHcpcs": "99285",
+          "description": "ER visit",
+          "billed": 4200,
+          "allowed": 800,
+          "paid": 0,
+          "patientResponsibility": 3400,
+          "carc": ["OA-23"],
+          "prCodes": []
+        }
+      ],
+      "extractionConfidence": 0.9,
+      "extractionMode": "demo"
+    },
+    "expected": {
+      "fixType": "nsa_dispute",
+      "actor": "member",
+      "carcMatched": "OA-23"
+    }
+  },
+  {
+    "id": "co18-duplicate",
+    "name": "CO-18 duplicate claim → provider dispute",
+    "document": {
+      "docType": "eob",
+      "payer": "Payer One",
+      "claimNumber": "EVAL-DUP-001",
+      "serviceDateStart": "2026-03-01",
+      "lines": [
+        {
+          "lineNumber": 1,
+          "cptHcpcs": "93000",
+          "description": "ECG",
+          "billed": 150,
+          "carc": ["CO-18"],
+          "prCodes": []
+        }
+      ],
+      "extractionConfidence": 0.92,
+      "extractionMode": "demo"
+    },
+    "expected": {
+      "fixType": "dispute",
+      "actor": "provider",
+      "carcMatched": "CO-18"
+    }
+  },
+  {
+    "id": "co197-prior-auth",
+    "name": "CO-197 missing prior auth → member appeal",
+    "document": {
+      "docType": "eob",
+      "payer": "Gatekeeper Plan",
+      "claimNumber": "EVAL-PA-001",
+      "serviceDateStart": "2026-06-05",
+      "denialDate": "2026-06-18",
+      "lines": [
+        {
+          "lineNumber": 1,
+          "cptHcpcs": "27447",
+          "description": "Knee arthroplasty",
+          "billed": 18000,
+          "carc": ["CO-197"],
+          "prCodes": []
+        }
+      ],
+      "extractionConfidence": 0.91,
+      "extractionMode": "demo"
+    },
+    "expected": {
+      "fixType": "appeal",
+      "actor": "member",
+      "carcMatched": "CO-197"
+    }
+  },
+  {
+    "id": "pr2-copay-verify",
+    "name": "PR-2 copay only → member verify",
+    "document": {
+      "docType": "eob",
+      "payer": "Benefits Plan",
+      "claimNumber": "EVAL-PR2-001",
+      "serviceDateStart": "2026-02-20",
+      "lines": [
+        {
+          "lineNumber": 1,
+          "cptHcpcs": "99213",
+          "description": "Office visit",
+          "billed": 250,
+          "allowed": 120,
+          "paid": 96,
+          "patientResponsibility": 24,
+          "carc": [],
+          "prCodes": ["PR-2"]
+        }
+      ],
+      "extractionConfidence": 0.97,
+      "extractionMode": "demo"
+    },
+    "expected": {
+      "fixType": "verify",
+      "actor": "member",
+      "carcMatched": "PR-2"
+    }
+  },
+  {
+    "id": "no-codes-with-balance",
+    "name": "No CARC + patient balance → pay-if-correct",
+    "document": {
+      "docType": "eob",
+      "payer": "Generic Payer",
+      "claimNumber": "EVAL-PAY-001",
+      "serviceDateStart": "2026-06-01",
+      "lines": [
+        {
+          "lineNumber": 1,
+          "cptHcpcs": "99213",
+          "description": "Office visit",
+          "billed": 200,
+          "allowed": 120,
+          "paid": 96,
+          "patientResponsibility": 24,
+          "carc": [],
+          "prCodes": []
+        }
+      ],
+      "extractionConfidence": 0.8,
+      "extractionMode": "demo"
+    },
+    "expected": {
+      "fixType": "pay",
+      "actor": "member"
+    }
+  },
+  {
+    "id": "no-codes-fallback",
+    "name": "No CARC + zero balance → request written reason",
+    "document": {
+      "docType": "eob",
+      "payer": "Opaque Plan",
+      "claimNumber": "EVAL-FALLBACK-001",
+      "serviceDateStart": "2026-06-01",
+      "lines": [
+        {
+          "lineNumber": 1,
+          "cptHcpcs": "99213",
+          "description": "Office visit",
+          "billed": 200,
+          "allowed": 120,
+          "paid": 96,
+          "patientResponsibility": 0,
+          "carc": [],
+          "prCodes": []
+        }
+      ],
+      "extractionConfidence": 0.7,
+      "extractionMode": "demo"
+    },
+    "expected": {
+      "fixType": "request_reason",
+      "actor": "member",
+      "primary": "request_written_reason"
+    }
+  },
+  {
+    "id": "co11-diagnosis-mismatch",
+    "name": "CO-11 diagnosis mismatch → provider resubmit",
+    "document": {
+      "docType": "eob",
+      "payer": "Coding Plan",
+      "claimNumber": "EVAL-CO11-001",
+      "serviceDateStart": "2026-07-01",
+      "lines": [
+        {
+          "lineNumber": 1,
+          "cptHcpcs": "20610",
+          "description": "Joint injection",
+          "billed": 400,
+          "carc": ["CO-11"],
+          "prCodes": []
+        }
+      ],
+      "extractionConfidence": 0.9,
+      "extractionMode": "demo"
+    },
+    "expected": {
+      "fixType": "resubmit",
+      "actor": "provider",
+      "carcMatched": "CO-11"
+    }
+  },
+  {
+    "id": "co29-timely-filing",
+    "name": "CO-29 timely filing → provider proof",
+    "document": {
+      "docType": "eob",
+      "payer": "Late Claim Plan",
+      "claimNumber": "EVAL-CO29-001",
+      "serviceDateStart": "2025-08-01",
+      "denialDate": "2026-02-01",
+      "lines": [
+        {
+          "lineNumber": 1,
+          "cptHcpcs": "99214",
+          "description": "Office visit",
+          "billed": 280,
+          "carc": ["CO-29"],
+          "prCodes": []
+        }
+      ],
+      "extractionConfidence": 0.88,
+      "extractionMode": "demo"
+    },
+    "expected": {
+      "fixType": "proof",
+      "actor": "provider",
+      "carcMatched": "CO-29"
+    }
+  }
+]

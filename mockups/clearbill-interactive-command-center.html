@@ -1,0 +1,954 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>ClearBill Interactive Command Center</title>
+    <style>
+      :root {
+        --ink: #102033;
+        --muted: #617086;
+        --bg: #f4f7f8;
+        --surface: #ffffff;
+        --line: #d8e2e7;
+        --teal: #008f86;
+        --teal-dark: #006f68;
+        --mint: #e5f7f3;
+        --navy: #102f48;
+        --blue: #2f6fed;
+        --amber: #b76b00;
+        --amber-bg: #fff4dc;
+        --green: #12805c;
+        --green-bg: #e8f8f0;
+        --red: #cf4a52;
+        --shadow: 0 24px 72px rgba(16, 32, 51, 0.13);
+        --soft-shadow: 0 10px 30px rgba(16, 32, 51, 0.08);
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        color: var(--ink);
+        background:
+          radial-gradient(circle at 10% 0%, rgba(0, 143, 134, 0.18), transparent 30%),
+          radial-gradient(circle at 100% 8%, rgba(47, 111, 237, 0.13), transparent 28%),
+          linear-gradient(180deg, #ffffff 0%, var(--bg) 48%, #edf5f4 100%);
+        font-family:
+          Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
+          "Segoe UI", sans-serif;
+      }
+
+      button,
+      input {
+        font: inherit;
+      }
+
+      button {
+        cursor: pointer;
+      }
+
+      .top {
+        max-width: 1180px;
+        margin: 0 auto;
+        padding: 22px 22px 0;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        font-size: 25px;
+        font-weight: 850;
+        letter-spacing: -0.03em;
+      }
+
+      .logo {
+        width: 38px;
+        height: 38px;
+        border-radius: 13px;
+        background: linear-gradient(145deg, var(--teal), var(--blue));
+        position: relative;
+        box-shadow: 0 12px 24px rgba(0, 143, 134, 0.25);
+      }
+
+      .logo::after {
+        content: "";
+        position: absolute;
+        left: 11px;
+        top: 12px;
+        width: 14px;
+        height: 8px;
+        border-left: 3px solid white;
+        border-bottom: 3px solid white;
+        transform: rotate(-45deg);
+      }
+
+      .mode-tabs {
+        display: flex;
+        gap: 6px;
+        padding: 5px;
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.75);
+      }
+
+      .mode-tabs button {
+        min-height: 38px;
+        padding: 0 14px;
+        border: 0;
+        border-radius: 999px;
+        background: transparent;
+        color: var(--muted);
+        font-size: 14px;
+        font-weight: 750;
+      }
+
+      .mode-tabs button.active {
+        background: white;
+        color: var(--ink);
+        box-shadow: var(--soft-shadow);
+      }
+
+      .screen {
+        display: none;
+      }
+
+      .screen.active {
+        display: block;
+      }
+
+      .landing {
+        max-width: 1180px;
+        margin: 0 auto;
+        padding: 70px 22px 44px;
+      }
+
+      .landing-grid {
+        display: grid;
+        grid-template-columns: minmax(360px, 0.95fr) minmax(420px, 1.05fr);
+        gap: 44px;
+        align-items: center;
+      }
+
+      .eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 8px 12px;
+        border: 1px solid rgba(0, 143, 134, 0.22);
+        border-radius: 999px;
+        background: rgba(229, 247, 243, 0.72);
+        color: var(--teal-dark);
+        font-size: 13px;
+        font-weight: 850;
+      }
+
+      h1 {
+        max-width: 620px;
+        margin: 22px 0 16px;
+        font-size: clamp(44px, 6vw, 72px);
+        line-height: 0.98;
+        letter-spacing: -0.065em;
+      }
+
+      .lead {
+        max-width: 600px;
+        margin: 0;
+        color: #41556d;
+        font-size: 19px;
+        line-height: 1.55;
+      }
+
+      .landing-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-top: 26px;
+      }
+
+      .btn {
+        min-height: 50px;
+        padding: 0 20px;
+        border: 0;
+        border-radius: 14px;
+        font-weight: 830;
+      }
+
+      .btn.primary {
+        background: linear-gradient(135deg, var(--teal), #00aa96);
+        color: white;
+        box-shadow: 0 16px 30px rgba(0, 143, 134, 0.22);
+      }
+
+      .btn.dark {
+        background: var(--navy);
+        color: white;
+      }
+
+      .btn.ghost {
+        border: 1px solid var(--line);
+        background: white;
+        color: var(--ink);
+      }
+
+      .upload-card {
+        padding: 24px;
+        border: 1px solid var(--line);
+        border-radius: 28px;
+        background: rgba(255, 255, 255, 0.86);
+        box-shadow: var(--shadow);
+      }
+
+      .stepper {
+        display: flex;
+        gap: 10px;
+        margin-bottom: 18px;
+      }
+
+      .step {
+        flex: 1;
+        height: 8px;
+        border-radius: 999px;
+        background: #e5ebef;
+      }
+
+      .step.on {
+        background: var(--teal);
+      }
+
+      .drop {
+        min-height: 250px;
+        padding: 28px;
+        border: 2px dashed rgba(0, 143, 134, 0.45);
+        border-radius: 22px;
+        background: linear-gradient(180deg, #ffffff, #f2fbf8);
+        display: grid;
+        place-items: center;
+        text-align: center;
+        transition: 0.16s ease;
+      }
+
+      .drop:hover {
+        border-color: var(--teal);
+        transform: translateY(-1px);
+      }
+
+      .upload-icon {
+        width: 68px;
+        height: 68px;
+        margin: 0 auto 16px;
+        border-radius: 20px;
+        background: var(--mint);
+        color: var(--teal);
+        display: grid;
+        place-items: center;
+        font-size: 30px;
+        font-weight: 900;
+      }
+
+      .drop strong {
+        display: block;
+        font-size: 22px;
+        letter-spacing: -0.03em;
+      }
+
+      .drop span {
+        display: block;
+        margin-top: 6px;
+        color: var(--muted);
+      }
+
+      .trust {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 12px;
+        margin-top: 18px;
+      }
+
+      .trust div {
+        padding: 14px;
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        background: white;
+        color: var(--muted);
+        font-size: 13px;
+      }
+
+      .trust strong {
+        display: block;
+        color: var(--ink);
+        margin-bottom: 3px;
+      }
+
+      .report {
+        max-width: 1280px;
+        margin: 0 auto;
+        padding: 24px 22px 34px;
+      }
+
+      .app-shell {
+        min-height: calc(100vh - 112px);
+        border: 1px solid var(--line);
+        border-radius: 28px;
+        background: rgba(255, 255, 255, 0.88);
+        box-shadow: var(--shadow);
+        overflow: hidden;
+      }
+
+      .case-head {
+        min-height: 70px;
+        padding: 14px 22px;
+        border-bottom: 1px solid var(--line);
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        flex-wrap: wrap;
+      }
+
+      .case-id {
+        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+        font-size: 14px;
+        font-weight: 850;
+      }
+
+      .pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        min-height: 30px;
+        padding: 0 10px;
+        border-radius: 999px;
+        font-size: 12px;
+        font-weight: 850;
+      }
+
+      .pill.warn {
+        background: var(--amber-bg);
+        color: var(--amber);
+      }
+
+      .pill.good {
+        background: var(--green-bg);
+        color: var(--green);
+      }
+
+      .spacer {
+        flex: 1;
+      }
+
+      .workbench {
+        display: grid;
+        grid-template-columns: 330px minmax(480px, 1fr) 340px;
+        min-height: calc(100vh - 184px);
+      }
+
+      .pane {
+        padding: 22px;
+      }
+
+      .left-pane {
+        border-right: 1px solid var(--line);
+        background: #f8fafb;
+      }
+
+      .right-pane {
+        border-left: 1px solid var(--line);
+        background: #fbfcfd;
+      }
+
+      .panel {
+        border: 1px solid var(--line);
+        border-radius: 22px;
+        background: white;
+        box-shadow: var(--soft-shadow);
+        overflow: hidden;
+      }
+
+      .panel + .panel {
+        margin-top: 16px;
+      }
+
+      .panel-head {
+        padding: 16px 18px;
+        border-bottom: 1px solid var(--line);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      .panel-head h2,
+      .panel-head h3 {
+        margin: 0;
+        font-size: 17px;
+        letter-spacing: -0.025em;
+      }
+
+      .doc-preview {
+        margin: 16px;
+        min-height: 430px;
+        padding: 18px;
+        border: 1px solid #e3e9ed;
+        border-radius: 18px;
+        background: white;
+        font-size: 13px;
+        line-height: 1.62;
+      }
+
+      .doc-row {
+        padding: 10px;
+        border-radius: 12px;
+        border: 1px solid transparent;
+      }
+
+      .doc-row.active {
+        background: #fff3cf;
+        border-color: #f3c75d;
+      }
+
+      code {
+        padding: 2px 6px;
+        border-radius: 6px;
+        background: #eef2f5;
+        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+        font-size: 12px;
+      }
+
+      .decision {
+        padding: 26px;
+        border: 1px solid var(--line);
+        border-radius: 26px;
+        background:
+          linear-gradient(135deg, rgba(229, 247, 243, 0.96), rgba(255, 255, 255, 0.88)),
+          white;
+        box-shadow: var(--soft-shadow);
+      }
+
+      .decision h2 {
+        margin: 16px 0 10px;
+        font-size: clamp(34px, 5vw, 56px);
+        line-height: 1.02;
+        letter-spacing: -0.058em;
+      }
+
+      .decision p {
+        max-width: 680px;
+        margin: 0;
+        color: #3d536c;
+        font-size: 18px;
+        line-height: 1.5;
+      }
+
+      .action-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-top: 24px;
+      }
+
+      .metrics {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 12px;
+        margin-top: 16px;
+      }
+
+      .metric {
+        padding: 16px;
+        border: 1px solid var(--line);
+        border-radius: 18px;
+        background: white;
+      }
+
+      .metric label {
+        display: block;
+        color: var(--muted);
+        font-size: 12px;
+        font-weight: 780;
+      }
+
+      .metric strong {
+        display: block;
+        margin-top: 7px;
+        font-size: 22px;
+        letter-spacing: -0.025em;
+      }
+
+      .tabs {
+        display: flex;
+        gap: 8px;
+        margin-top: 18px;
+        padding: 5px;
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        background: #f7f9fb;
+      }
+
+      .tabs button {
+        flex: 1;
+        min-height: 40px;
+        border: 0;
+        border-radius: 12px;
+        background: transparent;
+        color: var(--muted);
+        font-weight: 800;
+      }
+
+      .tabs button.active {
+        background: white;
+        color: var(--ink);
+        box-shadow: var(--soft-shadow);
+      }
+
+      .tab-panel {
+        display: none;
+        margin-top: 14px;
+        padding: 20px;
+        border: 1px solid var(--line);
+        border-radius: 20px;
+        background: white;
+        box-shadow: var(--soft-shadow);
+      }
+
+      .tab-panel.active {
+        display: block;
+      }
+
+      .tab-panel h3 {
+        margin: 0 0 12px;
+      }
+
+      .todo {
+        display: grid;
+        gap: 10px;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+      }
+
+      .todo li {
+        display: grid;
+        grid-template-columns: 30px 1fr;
+        gap: 12px;
+      }
+
+      .num {
+        width: 30px;
+        height: 30px;
+        border-radius: 999px;
+        background: var(--mint);
+        color: var(--teal-dark);
+        display: grid;
+        place-items: center;
+        font-weight: 900;
+      }
+
+      .script-box {
+        padding: 16px;
+        border-radius: 16px;
+        background: #f5f8fa;
+        color: #31465e;
+        line-height: 1.55;
+      }
+
+      .toast {
+        position: fixed;
+        left: 50%;
+        bottom: 22px;
+        transform: translate(-50%, 16px);
+        opacity: 0;
+        pointer-events: none;
+        padding: 12px 16px;
+        border-radius: 999px;
+        background: var(--navy);
+        color: white;
+        font-weight: 800;
+        box-shadow: var(--shadow);
+        transition: 0.2s ease;
+      }
+
+      .toast.show {
+        opacity: 1;
+        transform: translate(-50%, 0);
+      }
+
+      .case-card {
+        padding: 14px;
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        background: white;
+      }
+
+      .case-card + .case-card {
+        margin-top: 10px;
+      }
+
+      .case-card.active {
+        border-color: rgba(0, 143, 134, 0.42);
+        background: #f1fbf8;
+      }
+
+      .case-card strong,
+      .case-card span {
+        display: block;
+      }
+
+      .case-card span {
+        margin-top: 4px;
+        color: var(--muted);
+        font-size: 13px;
+      }
+
+      .letter-card {
+        padding: 18px;
+      }
+
+      .letter-card h3 {
+        margin: 10px 0 8px;
+        color: var(--teal-dark);
+        font-size: 23px;
+        letter-spacing: -0.035em;
+      }
+
+      .letter-card p {
+        color: var(--muted);
+        margin: 0;
+        line-height: 1.45;
+      }
+
+      .checklist {
+        display: grid;
+        gap: 8px;
+        margin: 16px 0 0;
+        padding: 0;
+        list-style: none;
+        color: #344b63;
+        font-size: 14px;
+      }
+
+      .checklist li::before {
+        content: "✓";
+        margin-right: 8px;
+        color: var(--teal);
+        font-weight: 950;
+      }
+
+      .sticky-pay {
+        margin-top: 16px;
+        padding: 14px;
+        border: 1px solid rgba(0, 143, 134, 0.28);
+        border-radius: 18px;
+        background: linear-gradient(180deg, #f0fbf8, white);
+      }
+
+      @media (max-width: 1120px) {
+        .workbench,
+        .landing-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .left-pane,
+        .right-pane {
+          border: 0;
+          border-top: 1px solid var(--line);
+        }
+
+        .right-pane {
+          display: grid;
+          grid-template-columns: 1fr 1fr;
+          gap: 16px;
+        }
+      }
+
+      @media (max-width: 720px) {
+        .top {
+          align-items: flex-start;
+        }
+
+        .mode-tabs {
+          display: none;
+        }
+
+        .landing {
+          padding-top: 44px;
+        }
+
+        .trust,
+        .metrics,
+        .right-pane {
+          grid-template-columns: 1fr;
+        }
+
+        .report {
+          padding-inline: 0;
+        }
+
+        .app-shell {
+          border-radius: 0;
+          border-left: 0;
+          border-right: 0;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="top">
+      <div class="brand"><span class="logo"></span> ClearBill</div>
+      <nav class="mode-tabs" aria-label="Mockup screens">
+        <button class="active" data-screen-button="landing">Upload</button>
+        <button data-screen-button="report">Claim Desk</button>
+      </nav>
+    </header>
+
+    <main>
+      <section id="landing" class="screen landing active">
+        <div class="landing-grid">
+          <div>
+            <span class="eyebrow">Rules-first denial routing</span>
+            <h1>Your insurance claim, translated into a plan.</h1>
+            <p class="lead">
+              ClearBill reads your EOB, finds the denial codes, and tells you
+              whether to pay, appeal, dispute, or ask the provider to fix the claim.
+            </p>
+            <div class="landing-actions">
+              <button class="btn primary" data-go-report>Try sample case</button>
+              <button class="btn ghost" data-toast="This would open a pricing modal.">See pricing</button>
+            </div>
+          </div>
+
+          <article class="upload-card">
+            <div class="stepper" aria-hidden="true">
+              <span class="step on"></span>
+              <span class="step"></span>
+              <span class="step"></span>
+            </div>
+            <div class="drop" data-go-report role="button" tabindex="0">
+              <div>
+                <div class="upload-icon">↑</div>
+                <strong>Drop your EOB or denial</strong>
+                <span>PDF, PNG, JPG · Max 20MB · Deleted within 24 hours</span>
+              </div>
+            </div>
+            <button class="btn primary" style="width:100%;margin-top:16px" data-go-report>
+              Analyze my EOB
+            </button>
+            <div class="trust">
+              <div><strong>Explain</strong>Plain English, not claim jargon</div>
+              <div><strong>Route</strong>Provider, payer, or member action</div>
+              <div><strong>Act</strong>Script, letter, and reminders</div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section id="report" class="screen report">
+        <div class="app-shell">
+          <header class="case-head">
+            <button class="btn ghost" data-go-landing>← Back</button>
+            <span class="case-id">CB-2026-0847</span>
+            <span class="pill warn">Action required</span>
+            <span class="pill good">High confidence</span>
+            <span class="spacer"></span>
+            <button class="btn ghost" data-toast="Report exported in prototype mode.">Export PDF</button>
+          </header>
+
+          <div class="workbench">
+            <aside class="pane left-pane">
+              <div class="panel">
+                <div class="panel-head">
+                  <h2>Source document</h2>
+                  <span class="pill warn">CO-4</span>
+                </div>
+                <div class="doc-preview">
+                  <p><strong>EXPLANATION OF BENEFITS</strong><br />Demo Health Plan · Claim #DEMO-001</p>
+                  <div class="doc-row">
+                    Line 1 · <code>99213</code> Office visit<br />
+                    Billed $250 · Allowed $120 · You owe <strong>$24</strong>
+                  </div>
+                  <div class="doc-row active">
+                    Line 2 · <code>80053</code> Lab panel<br />
+                    Billed $180 · Denied · <code>CO-4</code> <code>N522</code><br />
+                    <strong>Modifier / code mismatch</strong>
+                  </div>
+                  <div class="doc-row">
+                    Claim adjustment reason: information submitted does not match
+                    the procedure code.
+                  </div>
+                </div>
+              </div>
+            </aside>
+
+            <section class="pane">
+              <article class="decision">
+                <span class="pill good">Decision ready</span>
+                <h2>Do not appeal first. Ask your provider to fix and resubmit.</h2>
+                <p>
+                  This denial looks administrative, not clinical. The fastest path
+                  is usually a corrected claim from the provider’s billing office.
+                </p>
+                <div class="action-row">
+                  <button class="btn dark" data-tab-target="script">Copy call script</button>
+                  <button class="btn ghost" data-tab-target="steps">Show next moves</button>
+                  <button class="btn ghost" data-toast="Reminder set for 14 days from today.">Set reminder</button>
+                </div>
+              </article>
+
+              <div class="metrics">
+                <div class="metric"><label>Who acts next</label><strong>Provider</strong></div>
+                <div class="metric"><label>Amount at stake</label><strong>$180</strong></div>
+                <div class="metric"><label>Detected code</label><strong>CO-4</strong></div>
+                <div class="metric"><label>Deadline risk</label><strong>Low</strong></div>
+              </div>
+
+              <div class="tabs">
+                <button class="active" data-tab-button="steps">Next moves</button>
+                <button data-tab-button="script">Call script</button>
+                <button data-tab-button="why">Why this route</button>
+              </div>
+
+              <div id="steps" class="tab-panel active">
+                <h3>Next 3 moves</h3>
+                <ol class="todo">
+                  <li><span class="num">1</span>Call the provider billing office.</li>
+                  <li><span class="num">2</span>Reference claim DEMO-001 and denial code CO-4.</li>
+                  <li><span class="num">3</span>Ask for a corrected claim and confirmation when sent.</li>
+                </ol>
+              </div>
+
+              <div id="script" class="tab-panel">
+                <h3>Provider call script</h3>
+                <div class="script-box">
+                  Hi, I’m calling about claim DEMO-001. My EOB shows denial code
+                  CO-4 on CPT 80053, which looks like a coding or information issue.
+                  Can your billing team review it and send a corrected claim to the insurer?
+                </div>
+                <button class="btn primary" style="margin-top:14px" data-toast="Call script copied.">Copy script</button>
+              </div>
+
+              <div id="why" class="tab-panel">
+                <h3>Why not an appeal?</h3>
+                <p>
+                  CO-4 usually points to an administrative claim issue. Appeals are
+                  better suited for clinical denials, medical necessity disputes, or
+                  plan benefit disagreements. Starting with the wrong route can waste time.
+                </p>
+              </div>
+            </section>
+
+            <aside class="pane right-pane">
+              <div class="panel">
+                <div class="panel-head">
+                  <h3>Cases</h3>
+                </div>
+                <div style="padding:16px">
+                  <div class="case-card active">
+                    <strong>Demo Health Plan</strong>
+                    <span>CO-4 · Provider must resubmit</span>
+                  </div>
+                  <div class="case-card">
+                    <strong>Northstar Medical</strong>
+                    <span>PR-50 · Review medical necessity</span>
+                  </div>
+                  <div class="case-card">
+                    <strong>Radiology Associates</strong>
+                    <span>Pending · Waiting on payer</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="panel letter-card">
+                <span class="pill good">Optional · $29</span>
+                <h3>Generate the exact letter or email.</h3>
+                <p>
+                  Turn this analysis into a provider message, insurer appeal, or
+                  dispute letter with the right claim details.
+                </p>
+                <ul class="checklist">
+                  <li>Uses claim, payer, code, and amount</li>
+                  <li>Chooses resubmit vs appeal language</li>
+                  <li>Ready to email or print</li>
+                </ul>
+                <div class="sticky-pay">
+                  <button class="btn primary" style="width:100%" data-toast="Letter generation flow opened.">
+                    Create letter · $29
+                  </button>
+                </div>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+    <script>
+      const screens = {
+        landing: document.getElementById("landing"),
+        report: document.getElementById("report"),
+      };
+      const screenButtons = document.querySelectorAll("[data-screen-button]");
+      const tabButtons = document.querySelectorAll("[data-tab-button]");
+      const tabPanels = document.querySelectorAll(".tab-panel");
+      const toast = document.getElementById("toast");
+
+      function showScreen(name) {
+        Object.values(screens).forEach((screen) => screen.classList.remove("active"));
+        screens[name].classList.add("active");
+        screenButtons.forEach((button) => {
+          button.classList.toggle("active", button.dataset.screenButton === name);
+        });
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      function showTab(name) {
+        tabButtons.forEach((button) => {
+          button.classList.toggle("active", button.dataset.tabButton === name);
+        });
+        tabPanels.forEach((panel) => {
+          panel.classList.toggle("active", panel.id === name);
+        });
+      }
+
+      function showToast(message) {
+        toast.textContent = message;
+        toast.classList.add("show");
+        window.clearTimeout(window.clearToast);
+        window.clearToast = window.setTimeout(() => toast.classList.remove("show"), 1800);
+      }
+
+      document.querySelectorAll("[data-go-report]").forEach((element) => {
+        element.addEventListener("click", () => showScreen("report"));
+        element.addEventListener("keydown", (event) => {
+          if (event.key === "Enter" || event.key === " ") showScreen("report");
+        });
+      });
+
+      document.querySelectorAll("[data-go-landing]").forEach((element) => {
+        element.addEventListener("click", () => showScreen("landing"));
+      });
+
+      screenButtons.forEach((button) => {
+        button.addEventListener("click", () => showScreen(button.dataset.screenButton));
+      });
+
+      tabButtons.forEach((button) => {
+        button.addEventListener("click", () => showTab(button.dataset.tabButton));
+      });
+
+      document.querySelectorAll("[data-tab-target]").forEach((button) => {
+        button.addEventListener("click", () => showTab(button.dataset.tabTarget));
+      });
+
+      document.querySelectorAll("[data-toast]").forEach((button) => {
+        button.addEventListener("click", () => showToast(button.dataset.toast));
+      });
+    </script>
+  </body>
+</html>

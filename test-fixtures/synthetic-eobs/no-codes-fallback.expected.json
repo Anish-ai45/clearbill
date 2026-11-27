@@ -1,0 +1,26 @@
+{
+  "fixture": "no-codes-fallback",
+  "synthetic": true,
+  "expectedExtraction": {
+    "payer": "Generic Payer",
+    "claimNumber": "DEMO-NOCODE-001",
+    "serviceDateStart": "2026-06-01",
+    "carcCodesFound": [],
+    "lines": [
+      {
+        "lineNumber": 1,
+        "cptHcpcs": "99213",
+        "description": "Office visit",
+        "billed": 200,
+        "allowed": 120,
+        "paid": 96,
+        "patientResponsibility": 0
+      }
+    ]
+  },
+  "expectedRoute": {
+    "primary": "request_written_reason",
+    "fixType": "request_reason",
+    "actor": "member"
+  }
+}

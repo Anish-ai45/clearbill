@@ -1,0 +1,735 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ClearBill — UI Mockup (Hybrid B + A)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f4f5f7;
+      --surface: #ffffff;
+      --sidebar: #0f172a;
+      --sidebar-text: #94a3b8;
+      --sidebar-active: #f8fafc;
+      --text: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #64748b;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --accent: #1d4ed8;
+      --accent-hover: #1e40af;
+      --accent-soft: #eff6ff;
+      --warning: #b45309;
+      --warning-bg: #fffbeb;
+      --warning-border: #fde68a;
+      --success: #047857;
+      --success-bg: #ecfdf5;
+      --success-border: #a7f3d0;
+      --danger: #b91c1c;
+      --mono: "IBM Plex Mono", ui-monospace, monospace;
+      --sans: "DM Sans", system-ui, sans-serif;
+      --radius: 12px;
+      --radius-sm: 8px;
+      --shadow: 0 1px 2px rgba(15, 23, 42, 0.06);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: var(--sans);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      min-height: 100vh;
+    }
+
+    .screen { display: none; min-height: 100vh; }
+    .screen.active { display: flex; flex-direction: column; }
+
+    /* ─── Landing (Hybrid B) ─── */
+    .landing {
+      align-items: center;
+      justify-content: center;
+      padding: 48px 24px 80px;
+    }
+
+    .landing-inner {
+      width: 100%;
+      max-width: 560px;
+    }
+
+    .brand {
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 32px;
+    }
+
+    .steps {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 40px;
+      flex-wrap: wrap;
+    }
+
+    .step {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .step.active { color: var(--text); font-weight: 600; }
+    .step.done { color: var(--text-secondary); }
+
+    .step-num {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 700;
+      background: var(--border);
+      color: var(--text-muted);
+    }
+
+    .step.active .step-num {
+      background: var(--accent);
+      color: white;
+    }
+
+    .step.done .step-num {
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .step-arrow { color: var(--border-strong); font-size: 12px; }
+
+    .landing h1 {
+      font-size: clamp(28px, 5vw, 36px);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+      margin-bottom: 16px;
+    }
+
+    .landing .lead {
+      font-size: 17px;
+      color: var(--text-secondary);
+      margin-bottom: 36px;
+      max-width: 480px;
+    }
+
+    .upload-zone {
+      border: 2px dashed var(--border-strong);
+      border-radius: var(--radius);
+      background: var(--surface);
+      padding: 48px 24px;
+      text-align: center;
+      cursor: pointer;
+      transition: border-color 0.15s, background 0.15s;
+      margin-bottom: 16px;
+    }
+
+    .upload-zone:hover {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .upload-zone strong {
+      display: block;
+      font-size: 15px;
+      margin-bottom: 6px;
+    }
+
+    .upload-zone span {
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .demo-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 14px;
+      color: var(--text-secondary);
+      margin-bottom: 24px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-family: var(--sans);
+      font-size: 15px;
+      font-weight: 600;
+      border: none;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      transition: background 0.15s, transform 0.1s;
+    }
+
+    .btn:active { transform: scale(0.98); }
+
+    .btn-primary {
+      width: 100%;
+      padding: 14px 24px;
+      background: var(--accent);
+      color: white;
+    }
+
+    .btn-primary:hover { background: var(--accent-hover); }
+
+    .btn-ghost {
+      padding: 10px 16px;
+      background: transparent;
+      color: var(--text-secondary);
+      border: 1px solid var(--border);
+    }
+
+    .btn-ghost:hover { background: var(--surface); }
+
+    .trust-row {
+      display: flex;
+      gap: 20px;
+      margin-top: 40px;
+      padding-top: 32px;
+      border-top: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+
+    .trust-item {
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .trust-item strong {
+      display: block;
+      color: var(--text);
+      font-size: 14px;
+      margin-bottom: 2px;
+    }
+
+    /* ─── Report (Hybrid A) ─── */
+    .report-layout {
+      display: flex;
+      min-height: 100vh;
+    }
+
+    .sidebar {
+      width: 220px;
+      background: var(--sidebar);
+      color: var(--sidebar-text);
+      padding: 24px 16px;
+      flex-shrink: 0;
+      display: none;
+    }
+
+    @media (min-width: 900px) {
+      .sidebar { display: flex; flex-direction: column; }
+    }
+
+    .sidebar-logo {
+      font-weight: 700;
+      font-size: 18px;
+      color: white;
+      margin-bottom: 32px;
+      padding: 0 8px;
+    }
+
+    .sidebar-nav a {
+      display: block;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      font-size: 14px;
+      color: var(--sidebar-text);
+      text-decoration: none;
+      margin-bottom: 4px;
+    }
+
+    .sidebar-nav a:hover { background: rgba(255,255,255,0.06); color: white; }
+    .sidebar-nav a.active { background: rgba(255,255,255,0.1); color: var(--sidebar-active); font-weight: 600; }
+
+    .report-main {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .case-header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 16px 24px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .case-header h2 {
+      font-size: 15px;
+      font-weight: 600;
+      font-family: var(--mono);
+    }
+
+    .pill {
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .pill-warning {
+      background: var(--warning-bg);
+      color: var(--warning);
+      border: 1px solid var(--warning-border);
+    }
+
+    .pill-neutral {
+      background: var(--bg);
+      color: var(--text-secondary);
+      border: 1px solid var(--border);
+    }
+
+    .spacer { flex: 1; }
+
+    .split {
+      display: flex;
+      flex: 1;
+      min-height: 0;
+      flex-direction: column;
+    }
+
+    @media (min-width: 960px) {
+      .split { flex-direction: row; }
+    }
+
+    .doc-pane {
+      background: #e8eaed;
+      padding: 20px;
+      border-bottom: 1px solid var(--border);
+      min-height: 320px;
+    }
+
+    @media (min-width: 960px) {
+      .doc-pane {
+        width: 42%;
+        border-bottom: none;
+        border-right: 1px solid var(--border);
+      }
+    }
+
+    .doc-label {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 12px;
+    }
+
+    .doc-preview {
+      background: white;
+      border-radius: var(--radius-sm);
+      box-shadow: var(--shadow);
+      padding: 20px;
+      font-size: 12px;
+      line-height: 1.7;
+      max-height: 420px;
+      overflow: auto;
+    }
+
+    .doc-line {
+      padding: 8px 10px;
+      border-radius: 6px;
+      margin-bottom: 6px;
+      border: 1px solid transparent;
+    }
+
+    .doc-line.highlight {
+      background: #fef3c7;
+      border-color: #fcd34d;
+    }
+
+    .doc-line code {
+      font-family: var(--mono);
+      font-size: 11px;
+      background: var(--bg);
+      padding: 2px 6px;
+      border-radius: 4px;
+    }
+
+    .analysis-pane {
+      flex: 1;
+      padding: 24px;
+      overflow: auto;
+      padding-bottom: 100px;
+    }
+
+    .outcome-title {
+      font-size: clamp(22px, 3vw, 28px);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+      margin-bottom: 20px;
+      max-width: 520px;
+    }
+
+    .metrics {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .metric {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 14px 16px;
+    }
+
+    .metric label {
+      display: block;
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    .metric value {
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .metric.warn value { color: var(--warning); }
+    .metric.ok value { color: var(--success); }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      margin-bottom: 16px;
+    }
+
+    .card.accent-left {
+      border-left: 4px solid var(--accent);
+    }
+
+    .card h3 {
+      font-size: 13px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+    }
+
+    .card p { font-size: 15px; color: var(--text-secondary); }
+
+    .card strong { color: var(--text); }
+
+    .checklist {
+      list-style: none;
+      margin-top: 12px;
+    }
+
+    .checklist li {
+      font-size: 14px;
+      color: var(--text-secondary);
+      padding: 8px 0;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      gap: 10px;
+    }
+
+    .checklist li:last-child { border-bottom: none; }
+
+    .check-num {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .collapsed {
+      font-size: 14px;
+      color: var(--text-muted);
+      padding: 12px 16px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      margin-bottom: 8px;
+      display: flex;
+      justify-content: space-between;
+      cursor: pointer;
+    }
+
+    .collapsed:hover { background: var(--surface); }
+
+    .sticky-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      box-shadow: 0 -4px 24px rgba(15, 23, 42, 0.08);
+      z-index: 100;
+    }
+
+    @media (min-width: 900px) {
+      .sticky-bar { left: 220px; }
+    }
+
+    .sticky-bar .preview {
+      font-size: 13px;
+      color: var(--text-muted);
+      flex: 1;
+      min-width: 0;
+    }
+
+    .sticky-bar .preview em {
+      font-style: normal;
+      color: var(--text-secondary);
+    }
+
+    .btn-pay {
+      padding: 12px 24px;
+      background: var(--accent);
+      color: white;
+      font-weight: 600;
+      border: none;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .btn-pay:hover { background: var(--accent-hover); }
+
+    .back-link {
+      font-size: 14px;
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 500;
+      cursor: pointer;
+      background: none;
+      border: none;
+      font-family: var(--sans);
+    }
+
+    .back-link:hover { text-decoration: underline; }
+
+    .mockup-badge {
+      position: fixed;
+      top: 12px;
+      right: 12px;
+      background: var(--sidebar);
+      color: white;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 999px;
+      z-index: 200;
+      letter-spacing: 0.04em;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="mockup-badge">UI MOCKUP · HYBRID B+A</div>
+
+  <!-- ═══════════════════════════════════════ LANDING ═══ -->
+  <section id="landing" class="screen landing active">
+    <div class="landing-inner">
+      <div class="brand">ClearBill</div>
+
+      <div class="steps">
+        <div class="step active">
+          <span class="step-num">1</span>
+          <span>Upload</span>
+        </div>
+        <span class="step-arrow">→</span>
+        <div class="step">
+          <span class="step-num">2</span>
+          <span>Understand</span>
+        </div>
+        <span class="step-arrow">→</span>
+        <div class="step">
+          <span class="step-num">3</span>
+          <span>Act</span>
+        </div>
+      </div>
+
+      <h1>Understand your EOB.<br />Take the right next step.</h1>
+      <p class="lead">
+        We decode insurer adjustment codes and route you to the correct fix —
+        resubmit, dispute, or appeal. Not another generic summary.
+      </p>
+
+      <div class="upload-zone" onclick="showReport()" role="button" tabindex="0">
+        <strong>Drop your EOB or denial</strong>
+        <span>PDF, PNG, JPG · Max 10MB · Deleted within 24 hours</span>
+      </div>
+
+      <label class="demo-row">
+        <input type="checkbox" checked /> Run sample case (CO-4 admin denial)
+      </label>
+
+      <button class="btn btn-primary" onclick="showReport()">Analyze my EOB</button>
+
+      <div class="trust-row">
+        <div class="trust-item">
+          <strong>Rules-first</strong>
+          CARC routing, not AI guesses
+        </div>
+        <div class="trust-item">
+          <strong>No account</strong>
+          First analysis free
+        </div>
+        <div class="trust-item">
+          <strong>Private</strong>
+          Ephemeral · 24h TTL
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════ REPORT ═══ -->
+  <section id="report" class="screen">
+    <div class="report-layout">
+      <aside class="sidebar">
+        <div class="sidebar-logo">ClearBill</div>
+        <nav class="sidebar-nav">
+          <a href="#" class="active">Cases</a>
+          <a href="#">Upload</a>
+          <a href="#">Deadlines</a>
+          <a href="#">Resources</a>
+        </nav>
+      </aside>
+
+      <div class="report-main">
+        <header class="case-header">
+          <button class="back-link" onclick="showLanding()">← Back</button>
+          <h2>CB-2026-0847</h2>
+          <span class="pill pill-warning">Action required</span>
+          <span class="pill pill-neutral">Demo Health Plan</span>
+          <span class="spacer"></span>
+          <button class="btn btn-ghost" style="font-size:13px">Export PDF</button>
+        </header>
+
+        <div class="split">
+          <div class="doc-pane">
+            <div class="doc-label">Source document</div>
+            <div class="doc-preview">
+              <div style="margin-bottom:16px;color:var(--text-muted)">
+                <strong style="color:var(--text)">EXPLANATION OF BENEFITS</strong><br />
+                Demo Health Plan · Claim #DEMO-001 · Svc 03/15/2026
+              </div>
+              <div class="doc-line">
+                Line 1 · <code>99213</code> Office visit<br />
+                Billed $250 · Allowed $120 · <strong>You owe $24</strong> · <code>PR-2</code>
+              </div>
+              <div class="doc-line highlight">
+                Line 2 · <code>80053</code> Lab panel<br />
+                Billed $180 · Denied · <code>CO-4</code> <code>N522</code><br />
+                <strong>Modifier / code mismatch — provider must resubmit</strong>
+              </div>
+              <div style="margin-top:12px;font-size:11px;color:var(--text-muted)">
+                Zoom · Page 1 of 1 · Highlighted regions synced to analysis →
+              </div>
+            </div>
+          </div>
+
+          <div class="analysis-pane">
+            <h1 class="outcome-title">Provider must resubmit — not a member appeal.</h1>
+
+            <div class="metrics">
+              <div class="metric warn">
+                <label>At stake</label>
+                <value>$180</value>
+              </div>
+              <div class="metric">
+                <label>Deadline</label>
+                <value>142d</value>
+              </div>
+              <div class="metric ok">
+                <label>Route confidence</label>
+                <value>High</value>
+              </div>
+            </div>
+
+            <div class="card accent-left">
+              <h3>Who acts next</h3>
+              <p><strong>Your provider's billing office</strong> — ask them to resubmit a corrected claim. Do not file a clinical appeal for <code style="font-family:var(--mono);font-size:13px">CO-4</code>.</p>
+            </div>
+
+            <div class="card">
+              <h3>Next steps</h3>
+              <ol class="checklist">
+                <li><span class="check-num">1</span> Call provider billing and reference claim DEMO-001</li>
+                <li><span class="check-num">2</span> Request corrected claim for line 2 (CPT 80053, CO-4)</li>
+                <li><span class="check-num">3</span> Set reminder before internal appeal window closes</li>
+              </ol>
+            </div>
+
+            <div class="card" style="background:var(--success-bg);border-color:var(--success-border)">
+              <h3 style="color:var(--success)">Why not an appeal?</h3>
+              <p>CO-4 is an administrative code (25% of ACA denials). Appeals are for clinical denials like CO-50 (~5%). Wrong path wastes time and can forfeit rights.</p>
+            </div>
+
+            <div class="collapsed">Line items (2) <span>+</span></div>
+            <div class="collapsed">Codes detected · PR-2, CO-4 <span>+</span></div>
+            <div class="collapsed">Deadlines &amp; credit risk <span>+</span></div>
+          </div>
+        </div>
+
+        <footer class="sticky-bar">
+          <div class="preview">
+            Letter preview: <em>"Please resubmit corrected claim for CPT 80053…"</em>
+          </div>
+          <button class="btn-pay">Generate resubmit letter · $29</button>
+        </footer>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    function showReport() {
+      document.getElementById('landing').classList.remove('active');
+      document.getElementById('report').classList.add('active');
+      window.scrollTo(0, 0);
+    }
+    function showLanding() {
+      document.getElementById('report').classList.remove('active');
+      document.getElementById('landing').classList.add('active');
+      window.scrollTo(0, 0);
+    }
+  </script>
+</body>
+</html>

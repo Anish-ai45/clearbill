@@ -1,0 +1,712 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>ClearBill Action-First Wireframe</title>
+    <style>
+      :root {
+        --ink: #0b1728;
+        --muted: #536179;
+        --soft: #eef7f6;
+        --line: #d7e1e5;
+        --teal: #008f86;
+        --teal-dark: #006d68;
+        --blue: #2563eb;
+        --mint: #dff4ef;
+        --amber: #f5b544;
+        --white: #ffffff;
+        --paper: #f8fafb;
+        --shadow: 0 18px 50px rgba(15, 23, 42, 0.08);
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        background: var(--paper);
+        color: var(--ink);
+        font-family:
+          Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
+          "Segoe UI", sans-serif;
+      }
+
+      .page {
+        min-height: 100vh;
+        display: grid;
+        grid-template-columns: minmax(360px, 0.9fr) minmax(520px, 1.1fr);
+      }
+
+      .home,
+      .report {
+        min-height: 100vh;
+        padding: 32px 44px;
+      }
+
+      .home {
+        background:
+          radial-gradient(circle at 100% 24%, rgba(0, 143, 134, 0.1), transparent 34%),
+          linear-gradient(180deg, #ffffff 0%, #f4fbfa 100%);
+        border-right: 1px solid var(--line);
+      }
+
+      .report {
+        background: #f6f8fb;
+      }
+
+      .nav,
+      .report-top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 20px;
+      }
+
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-size: 28px;
+        font-weight: 780;
+        letter-spacing: -0.02em;
+      }
+
+      .shield {
+        width: 32px;
+        height: 36px;
+        border: 3px solid var(--teal);
+        border-radius: 16px 16px 18px 18px;
+        position: relative;
+      }
+
+      .shield::after {
+        content: "";
+        position: absolute;
+        left: 8px;
+        top: 8px;
+        width: 11px;
+        height: 7px;
+        border-left: 3px solid var(--teal);
+        border-bottom: 3px solid var(--teal);
+        transform: rotate(-45deg);
+      }
+
+      .links {
+        display: flex;
+        align-items: center;
+        gap: 28px;
+        color: var(--ink);
+        font-size: 14px;
+      }
+
+      .avatar {
+        width: 40px;
+        height: 40px;
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        display: grid;
+        place-items: center;
+        background: var(--white);
+        color: var(--muted);
+      }
+
+      .hero {
+        max-width: 680px;
+        margin: 68px auto 0;
+      }
+
+      h1 {
+        margin: 0;
+        max-width: 620px;
+        font-size: clamp(44px, 5vw, 64px);
+        line-height: 1.08;
+        letter-spacing: -0.045em;
+      }
+
+      .lead {
+        max-width: 590px;
+        margin: 22px 0 0;
+        color: var(--muted);
+        font-size: 20px;
+        line-height: 1.55;
+      }
+
+      .upload {
+        margin-top: 34px;
+        padding: 30px;
+        border: 2px dashed var(--teal);
+        border-radius: 24px;
+        background: rgba(255, 255, 255, 0.7);
+        text-align: center;
+      }
+
+      .file-icon,
+      .circle-icon {
+        width: 76px;
+        height: 76px;
+        margin: 0 auto;
+        border-radius: 999px;
+        background: var(--mint);
+        display: grid;
+        place-items: center;
+        color: var(--teal-dark);
+        font-weight: 800;
+        font-size: 28px;
+      }
+
+      .upload h2 {
+        margin: 18px 0 6px;
+        font-size: 22px;
+      }
+
+      .upload p {
+        margin: 0;
+        color: var(--muted);
+      }
+
+      .button {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 52px;
+        padding: 0 28px;
+        margin-top: 20px;
+        border: 0;
+        border-radius: 10px;
+        background: linear-gradient(180deg, #00a891 0%, #008a78 100%);
+        color: white;
+        font-size: 16px;
+        font-weight: 760;
+        box-shadow: 0 12px 24px rgba(0, 143, 134, 0.2);
+      }
+
+      .secure {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        margin-top: 16px;
+        color: var(--muted);
+        font-size: 13px;
+      }
+
+      .steps {
+        margin: 32px 0 0;
+      }
+
+      .steps h3 {
+        margin: 0 0 16px;
+        text-align: center;
+        font-size: 20px;
+      }
+
+      .cards {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 16px;
+      }
+
+      .mini-card {
+        min-height: 150px;
+        padding: 18px;
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        background: white;
+        text-align: center;
+      }
+
+      .mini-card .circle-icon {
+        width: 52px;
+        height: 52px;
+        font-size: 18px;
+      }
+
+      .mini-card h4 {
+        margin: 12px 0 8px;
+        color: var(--teal-dark);
+        font-size: 19px;
+      }
+
+      .mini-card p {
+        margin: 0;
+        color: var(--ink);
+        font-size: 13px;
+        line-height: 1.45;
+      }
+
+      .footer-note {
+        margin-top: 28px;
+        padding-top: 18px;
+        border-top: 1px solid var(--line);
+        display: flex;
+        gap: 18px;
+        justify-content: center;
+        flex-wrap: wrap;
+        color: var(--muted);
+        font-size: 13px;
+      }
+
+      .back {
+        color: var(--teal-dark);
+        font-weight: 650;
+        text-decoration: none;
+      }
+
+      .download {
+        min-height: 44px;
+        padding: 0 18px;
+        border: 1px solid #c9d2da;
+        border-radius: 9px;
+        background: white;
+        color: var(--ink);
+        font-weight: 650;
+      }
+
+      .report-shell {
+        max-width: 850px;
+        margin: 0 auto;
+      }
+
+      .report-title {
+        margin-top: 30px;
+      }
+
+      .report-title h2 {
+        margin: 0;
+        font-size: 30px;
+        letter-spacing: -0.03em;
+      }
+
+      .report-title p {
+        margin: 8px 0 0;
+        color: var(--muted);
+      }
+
+      .panel {
+        margin-top: 24px;
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        background: white;
+        box-shadow: var(--shadow);
+        overflow: hidden;
+      }
+
+      .recommendation {
+        padding: 32px;
+      }
+
+      .eyebrow {
+        margin: 0 0 22px;
+        color: var(--muted);
+        font-size: 17px;
+        font-weight: 680;
+      }
+
+      .rec-row {
+        display: grid;
+        grid-template-columns: 96px 1fr;
+        gap: 28px;
+        align-items: start;
+      }
+
+      .recommendation h3 {
+        margin: 0;
+        color: var(--teal-dark);
+        font-size: 34px;
+        letter-spacing: -0.035em;
+      }
+
+      .recommendation p {
+        margin: 10px 0 0;
+        max-width: 610px;
+        color: #334155;
+        font-size: 17px;
+        line-height: 1.48;
+      }
+
+      .primary-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-top: 20px;
+      }
+
+      .secondary {
+        min-height: 46px;
+        padding: 0 18px;
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        background: #fff;
+        color: var(--teal-dark);
+        font-weight: 720;
+      }
+
+      .facts {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        border-top: 1px solid var(--line);
+      }
+
+      .fact {
+        padding: 22px;
+        border-right: 1px solid var(--line);
+      }
+
+      .fact:last-child {
+        border-right: 0;
+      }
+
+      .fact span {
+        display: block;
+        color: var(--muted);
+        font-size: 13px;
+        font-weight: 650;
+      }
+
+      .fact strong {
+        display: block;
+        margin-top: 10px;
+        font-size: 23px;
+      }
+
+      .fact .code {
+        color: var(--teal-dark);
+        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      }
+
+      .section {
+        margin-top: 22px;
+        padding: 24px;
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        background: white;
+      }
+
+      .section h3 {
+        margin: 0 0 12px;
+        font-size: 21px;
+      }
+
+      .section p {
+        margin: 0;
+        color: #334155;
+        line-height: 1.55;
+      }
+
+      .todo {
+        display: grid;
+        gap: 10px;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+      }
+
+      .todo li {
+        display: grid;
+        grid-template-columns: 30px 1fr;
+        gap: 12px;
+        align-items: start;
+        color: #26364a;
+      }
+
+      .num {
+        width: 30px;
+        height: 30px;
+        border-radius: 999px;
+        background: var(--soft);
+        color: var(--teal-dark);
+        display: grid;
+        place-items: center;
+        font-weight: 800;
+      }
+
+      .upsell {
+        display: grid;
+        grid-template-columns: 1fr 180px;
+        gap: 24px;
+        align-items: center;
+        margin-top: 22px;
+        padding: 26px 28px;
+        border: 1px solid #a6d8ce;
+        border-radius: 14px;
+        background: linear-gradient(135deg, #f1fbf8 0%, #ffffff 100%);
+      }
+
+      .pill {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        height: 34px;
+        padding: 0 14px;
+        border-radius: 999px;
+        background: linear-gradient(180deg, #00a891 0%, #008a78 100%);
+        color: white;
+        font-weight: 800;
+      }
+
+      .upsell h3 {
+        margin: 12px 0 8px;
+        color: var(--teal-dark);
+        font-size: 27px;
+      }
+
+      .checks {
+        margin: 16px 0 0;
+        padding: 0;
+        list-style: none;
+        color: #334155;
+        display: grid;
+        gap: 8px;
+      }
+
+      .checks li::before {
+        content: "✓";
+        margin-right: 9px;
+        color: var(--teal);
+        font-weight: 900;
+      }
+
+      .doc-preview {
+        height: 190px;
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        background: white;
+        box-shadow: 0 14px 28px rgba(15, 23, 42, 0.09);
+        padding: 24px;
+        position: relative;
+      }
+
+      .line {
+        height: 4px;
+        border-radius: 999px;
+        background: #cfd6dc;
+        margin-bottom: 14px;
+      }
+
+      .line.short {
+        width: 54%;
+      }
+
+      .line.mid {
+        width: 72%;
+      }
+
+      .badge-check {
+        position: absolute;
+        right: -18px;
+        bottom: 24px;
+        width: 70px;
+        height: 78px;
+        border-radius: 20px 20px 30px 30px;
+        background: linear-gradient(180deg, #00a891 0%, #008a78 100%);
+        color: white;
+        display: grid;
+        place-items: center;
+        font-size: 34px;
+        font-weight: 900;
+      }
+
+      @media (max-width: 1120px) {
+        .page {
+          grid-template-columns: 1fr;
+        }
+
+        .home {
+          border-right: 0;
+          border-bottom: 1px solid var(--line);
+        }
+      }
+
+      @media (max-width: 720px) {
+        .home,
+        .report {
+          padding: 24px 18px;
+        }
+
+        .links {
+          display: none;
+        }
+
+        .hero {
+          margin-top: 44px;
+        }
+
+        .cards,
+        .facts,
+        .upsell,
+        .rec-row {
+          grid-template-columns: 1fr;
+        }
+
+        .fact {
+          border-right: 0;
+          border-bottom: 1px solid var(--line);
+        }
+
+        .fact:last-child {
+          border-bottom: 0;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="page">
+      <section class="home" aria-label="Upload screen">
+        <nav class="nav">
+          <div class="brand"><span class="shield"></span> ClearBill</div>
+          <div class="links">
+            <span>How it works</span>
+            <span>Pricing</span>
+            <span>FAQ</span>
+            <span>About</span>
+            <span class="avatar">⌾</span>
+          </div>
+        </nav>
+
+        <div class="hero">
+          <h1>Turn your insurance denial into a clear next step.</h1>
+          <p class="lead">
+            Upload your EOB or denial letter. ClearBill explains what happened,
+            who needs to act next, and whether you should pay, appeal, or ask
+            your provider to fix the claim.
+          </p>
+
+          <div class="upload">
+            <div class="file-icon">↑</div>
+            <h2>Upload your EOB</h2>
+            <p>PDF or image · Up to 20MB</p>
+            <button class="button">Analyze my EOB</button>
+            <div class="secure">▣ Your data is private and secure.</div>
+          </div>
+
+          <div class="steps">
+            <h3>Clear answers. Confident next steps.</h3>
+            <div class="cards">
+              <article class="mini-card">
+                <div class="circle-icon">?</div>
+                <h4>Explain</h4>
+                <p>Plain English summary of why the claim was denied or reduced.</p>
+              </article>
+              <article class="mini-card">
+                <div class="circle-icon">→</div>
+                <h4>Route</h4>
+                <p>See whether you, your provider, or your insurer should act next.</p>
+              </article>
+              <article class="mini-card">
+                <div class="circle-icon">!</div>
+                <h4>Act</h4>
+                <p>Get the exact next step, script, or letter to move the claim forward.</p>
+              </article>
+            </div>
+          </div>
+
+          <div class="footer-note">
+            <span>Bank-level security</span>
+            <span>No selling your data</span>
+            <span>Built for healthcare bills</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="report" aria-label="Analysis result screen">
+        <div class="report-shell">
+          <div class="report-top">
+            <a class="back" href="#">← Back to my EOBs</a>
+            <button class="download">↓ Download report</button>
+          </div>
+
+          <div class="report-title">
+            <h2>EOB Analysis</h2>
+            <p>Analyzed on May 12, 2025 · Demo Health Plan</p>
+          </div>
+
+          <article class="panel">
+            <div class="recommendation">
+              <p class="eyebrow">Recommended next step</p>
+              <div class="rec-row">
+                <div class="file-icon">✓</div>
+                <div>
+                  <h3>Ask your provider to resubmit this claim</h3>
+                  <p>
+                    This claim appears to be denied because of a coding or
+                    claim-information issue. Your provider usually needs to
+                    correct the claim and send it back to the insurer.
+                  </p>
+                  <div class="primary-actions">
+                    <button class="button">Copy call script</button>
+                    <button class="secondary">Show details</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="facts">
+              <div class="fact">
+                <span>Who acts next</span>
+                <strong>Your provider</strong>
+              </div>
+              <div class="fact">
+                <span>Total you may owe</span>
+                <strong>$24</strong>
+              </div>
+              <div class="fact">
+                <span>Primary code</span>
+                <strong class="code">CO-4</strong>
+              </div>
+              <div class="fact">
+                <span>Deadline risk</span>
+                <strong>Low</strong>
+              </div>
+            </div>
+          </article>
+
+          <section class="section">
+            <h3>What happened</h3>
+            <p>
+              Your insurer did not fully approve this claim because the claim
+              details submitted by the provider may be incorrect or incomplete.
+              This is usually fixable without a formal appeal.
+            </p>
+          </section>
+
+          <section class="section">
+            <h3>What to do now</h3>
+            <ol class="todo">
+              <li><span class="num">1</span>Call your provider’s billing office.</li>
+              <li><span class="num">2</span>Ask them to review denial code CO-4.</li>
+              <li><span class="num">3</span>Request a corrected claim be sent to the insurer.</li>
+              <li><span class="num">4</span>Wait for confirmation before paying the denied amount.</li>
+            </ol>
+          </section>
+
+          <section class="upsell">
+            <div>
+              <span class="pill">V2</span>
+              <h3>Get the right letter — $29</h3>
+              <p>
+                We’ll generate a personalized provider message or dispute letter
+                using your EOB details and denial code.
+              </p>
+              <ul class="checks">
+                <li>Uses your EOB details</li>
+                <li>Includes the right code and language</li>
+                <li>Ready to email or print</li>
+              </ul>
+              <button class="button">Generate letter — $29</button>
+            </div>
+            <div class="doc-preview" aria-hidden="true">
+              <div class="line short"></div>
+              <div class="line mid"></div>
+              <div class="line"></div>
+              <div class="line mid"></div>
+              <div class="line short"></div>
+              <div class="badge-check">✓</div>
+            </div>
+          </section>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

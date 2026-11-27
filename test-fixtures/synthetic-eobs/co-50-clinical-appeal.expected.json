@@ -1,0 +1,28 @@
+{
+  "fixture": "co-50-clinical-appeal",
+  "synthetic": true,
+  "expectedExtraction": {
+    "payer": "Sample Health Plan",
+    "claimNumber": "DEMO-CO50-0001",
+    "serviceDateStart": "2026-05-01",
+    "carcCodesFound": ["CO-50"],
+    "lines": [
+      {
+        "lineNumber": 1,
+        "cptHcpcs": "72148",
+        "description": "MRI lumbar spine",
+        "billed": 2400,
+        "allowed": 0,
+        "paid": 0,
+        "patientResponsibility": 0,
+        "carc": ["CO-50"]
+      }
+    ]
+  },
+  "expectedRoute": {
+    "primaryCode": "CO-50",
+    "fixType": "appeal",
+    "actor": "member",
+    "appealFirst": true
+  }
+}
